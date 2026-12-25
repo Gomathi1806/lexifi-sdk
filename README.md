@@ -9,7 +9,7 @@ npm install @lexifi/sdk viem
 ```
 
 > **Use 2.0.0 or later.** `1.0.0` (April 2026) was built from the retired v1 codebase and
-> points at contracts that are compromised or superseded. It is deprecated.
+> points at contracts that are compromised or superseded.
 
 ## Check whether a wallet may trade in a pool
 
@@ -110,7 +110,7 @@ as reconstructed.
 
 | Group | Exports |
 |---|---|
-| Deployments | `base`, `baseSepolia`, `getDeployment`, `NOT_DEPLOYED`, `ConfigFamily` |
+| Deployments | `base`, `robinhood`, `baseSepolia` (deprecated), `getDeployment`, `NOT_DEPLOYED`, `ConfigFamily` |
 | ABIs | `LexifiHookAbi`, `LexifiComplianceAdapterAbi`, `LexifiAllowlistCheckerAbi`, `LexifiPolicyConfigAbi`, `ThresholdPolicyAbi`, `RegionalPolicyV3Abi`, `InstitutionalPolicyV3Abi`, `RegionalPolicyAbi`, `InstitutionalPolicyAbi`, `VerificationProviderAbi`, `SelfAttestationProviderAbi` |
 | Constants | `PermissionFlags`, `EventTopics`, `AccessLevel`, `AccessLevelLabels`, `Operation` |
 | Helpers | `encodeRegionalConfig`, `encodeInstitutionalConfig`, `fetchAuditTrail` |
@@ -118,15 +118,16 @@ as reconstructed.
 `RegionalPolicyAbi` and `InstitutionalPolicyAbi` describe the retired v1 policies and are kept
 for reading historical state. New integrations should use the V3 ABIs.
 
-`getDeployment` returns Base Sepolia for chain id `84532` and Base mainnet for every other
-chain id, so check the chain yourself before calling it.
+`getDeployment` returns Robinhood Chain for chain id `4663`, Base Sepolia for `84532` and Base
+mainnet for every other chain id, so check the chain yourself before calling it.
 
 ## Networks
 
 | Network | Status |
 |---|---|
 | Base mainnet (8453) | Full deployment |
-| Base Sepolia (84532) | Partial and older; several entries are `NOT_DEPLOYED` |
+| Robinhood Chain (4663) | Partial: `coinbaseProvider`, `institutionalPolicy`, `complianceAdapter` and `allowlistChecker` are `NOT_DEPLOYED` |
+| Base Sepolia (84532) | Do not use: wired to a pool manager with no code, and owned by a compromised key |
 
 Contract source and deployment history:
 [github.com/Gomathi1806/lexifi-contracts](https://github.com/Gomathi1806/lexifi-contracts).

@@ -57,6 +57,12 @@ export const base: LexifiDeployment = {
   blockscoutApi: "https://base.blockscout.com/api/v2",
 };
 
+/**
+ * @deprecated Do not use. Kept only so chain id 84532 does not resolve to Base mainnet.
+ *
+ * The hook was deployed with a `poolManager` that has no code on Base Sepolia, so no pool can
+ * use it, and its owner is the retired v1 deployer key, which was compromised.
+ */
 export const baseSepolia: LexifiDeployment = {
   chainId: 84532,
   hook: "0x5b814ad56562a9Ee47776A382C6aF678B07aa880",
