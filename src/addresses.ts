@@ -58,6 +58,22 @@ export const base: LexifiDeployment = {
 };
 
 /**
+ * Plug-in stack on Base (2027-01-01): for third-party hooks that call Lexifi from their own
+ * `beforeSwap` / `beforeAddLiquidity` instead of using the Lexifi hook. The adapter fails
+ * closed, only a pool's own hook can register it, and `policyConfig` is bound to the adapter
+ * (only the pool admin named at registration writes config). Not audited.
+ */
+export const basePlugin = {
+  chainId: 8453,
+  complianceAdapterV2: "0x7B2F7b84DE9B0798b418Bb50460b49F92dc55f4B",
+  policyConfigV2: "0x32C5Fa1eB1fBCd7158976d2369ac4d404F23730C",
+  thresholdPolicyV4: "0x2b207911C5D527087b5E4f51F19c7aB870Fe32D6",
+  institutionalPolicyV4: "0x254eCaA49c7297eb9e1645BB98542b49d0bC6B5E",
+  regionalPolicyV4: "0xb4c57fF58a781AF3df5024Da4E2273ed80A8806f",
+  coinbaseProvider: "0xb5DEC225A104A276671A765aba3890EC88A2ca27",
+} as const;
+
+/**
  * @deprecated Do not use. Kept only so chain id 84532 does not resolve to Base mainnet.
  *
  * The hook was deployed with a `poolManager` that has no code on Base Sepolia, so no pool can

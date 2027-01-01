@@ -13,6 +13,7 @@ export {
 
 export {
   base,
+  basePlugin,
   baseSepolia,
   robinhood,
   getDeployment,
